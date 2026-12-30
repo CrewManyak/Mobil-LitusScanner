@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
+
+    <!-- onay -->
+    <ScrollView android:id="@+id/page_start" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:focusableInTouchMode="true">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginBottom="16dp">
+                <ImageView android:layout_width="60dp" android:layout_height="60dp" android:src="@drawable/logo" android:scaleType="centerCrop" android:importantForAccessibility="no" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="8dp">
+                    <TextView style="@style/Text" android:text="@string/app_name" android:textSize="22sp" android:textStyle="bold" />
+                    <TextView style="@style/Text.Muted" android:text="@string/tagline" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+                <TextView style="@style/Text.Head" android:text="@string/code_title" android:labelFor="@+id/code" />
+                <EditText android:id="@id/code" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:hint="@string/code_hint" android:textColorHint="@color/muted" android:textSize="16sp" android:inputType="textNoSuggestions" android:maxLength="32" android:imeOptions="actionDone" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+                <TextView style="@style/Text.Head" android:text="@string/mode_title" />
+                <RadioGroup android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp">
+                    <RadioButton android:id="@+id/mode_quick" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/mode_quick" android:textSize="16sp" android:checked="true" />
+                    <TextView style="@style/Text.Muted" android:text="@string/mode_quick_info" android:layout_marginStart="32dp" />
+                    <RadioButton android:id="@+id/mode_deep" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/mode_deep" android:textSize="16sp" />
+                    <TextView style="@style/Text.Muted" android:text="@string/mode_deep_info" android:layout_marginStart="32dp" />
+                </RadioGroup>
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+                <TextView style="@style/Text.Head" android:text="@string/access_title" />
+                <TextView style="@style/Text.Muted" android:text="@string/access_info" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:gravity="center_vertical" android:layout_marginTop="8dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView style="@style/Text" android:text="@string/files_title" />
+                        <TextView android:id="@+id/files_status" style="@style/Text.Muted" />
+                    </LinearLayout>
+                    <Button android:id="@+id/files_grant" style="@style/Button" android:text="@string/grant" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:gravity="center_vertical" android:layout_marginTop="8dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView style="@style/Text" android:text="@string/usage_title" />
+                        <TextView android:id="@+id/usage_status" style="@style/Text.Muted" />
+                    </LinearLayout>
+                    <Button android:id="@+id/usage_grant" style="@style/Button" android:text="@string/grant" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:gravity="center_vertical" android:layout_marginTop="8dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView style="@style/Text" android:text="@string/folder_title" />
+                        <TextView android:id="@+id/folder_status" style="@style/Text.Muted" />
+                    </LinearLayout>
+                    <Button android:id="@+id/folder_pick" style="@style/Button" android:text="@string/pick" />
+                </LinearLayout>
+                <TextView style="@style/Text.Muted" android:text="@string/folder_info" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+                <TextView style="@style/Text.Head" android:text="@string/consent_title" />
+                <TextView style="@style/Text" android:text="@string/consent_info" android:layout_marginTop="6dp" />
+                <CheckBox android:id="@+id/consent" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginTop="8dp" android:text="@string/consent" android:textSize="15sp" />
+            </LinearLayout>
+            <Button android:id="@+id/start" style="@style/Button.Main" android:layout_width="match_parent" android:text="@string/start" android:enabled="false" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ilerleme -->
+    <LinearLayout android:id="@+id/page_scan" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="28dp" android:visibility="gone">
+        <TextView style="@style/Text" android:text="@string/scanning" android:textSize="22sp" android:textStyle="bold" />
+        <TextView android:id="@+id/scan_step" style="@style/Text" android:layout_marginTop="6dp" android:accessibilityLiveRegion="polite" />
+        <ProgressBar android:id="@+id/progress" style="@android:style/Widget.Material.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:max="100" />
+        <TextView android:id="@+id/scan_detail" style="@style/Text.Muted" android:singleLine="true" android:ellipsize="middle" android:layout_marginTop="8dp" />
+        <TextView style="@style/Text.Muted" android:text="@string/scan_note" android:layout_marginTop="20dp" />
+        <Button android:id="@+id/cancel" style="@style/Button" android:text="@string/cancel" android:layout_marginTop="16dp" />
+    </LinearLayout>
+
+    <!-- sonuc -->
+    <LinearLayout android:id="@+id/page_result" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:visibility="gone">
+        <ScrollView android:id="@+id/result_scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <LinearLayout style="@style/Card">
+                    <TextView android:id="@+id/result_title" style="@style/Text" android:textSize="20sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/result_info" style="@style/Text.Muted" android:layout_marginTop="6dp" />
+                </LinearLayout>
+                <TextView style="@style/Text.Head" android:text="@string/findings" android:layout_marginTop="8dp" />
+                <TextView style="@style/Text.Muted" android:text="@string/findings_note" android:layout_marginBottom="10dp" />
+                <TextView android:id="@+id/no_findings" style="@style/Text" android:text="@string/no_findings" android:layout_marginBottom="10dp" />
+                <LinearLayout android:id="@+id/findings" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                <Button android:id="@+id/info_toggle" style="@style/Button" android:layout_width="match_parent" android:layout_marginBottom="12dp" />
+                <LinearLayout android:id="@+id/info_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                <LinearLayout style="@style/Card">
+                    <TextView style="@style/Text.Head" android:text="@string/not_checked" />
+                    <TextView android:id="@+id/not_checked" style="@style/Text" android:layout_marginTop="6dp" />
+                </LinearLayout>
+                <LinearLayout style="@style/Card">
+                    <TextView style="@style/Text.Head" android:text="@string/checked" />
+                    <TextView android:id="@+id/checked" style="@style/Text.Muted" android:layout_marginTop="6dp" />
+                </LinearLayout>
+                <Button android:id="@+id/again" style="@style/Button" android:layout_width="match_parent" android:text="@string/again" />
+            </LinearLayout>
+        </ScrollView>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:background="@color/card">
+            <Button android:id="@+id/share" style="@style/Button.Main" android:layout_width="0dp" android:layout_weight="1" android:text="@string/share" />
+            <Button android:id="@+id/save" style="@style/Button" android:layout_marginStart="10dp" android:minHeight="52dp" android:text="@string/save" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LitusScanner</string>
+    <string name="tagline">Minecraft için izinli hile taraması</string>
+    <string name="code_title">Tarama kodu</string>
+    <string name="code_hint">Yetkilinin verdiği kod (isteğe bağlı)</string>
+    <string name="mode_title">Tarama türü</string>
+    <string name="mode_quick">Hızlı</string>
+    <string name="mode_quick_info">Şüpheli kurulumlar ve indirilenler. Genelde yeterli.</string>
+    <string name="mode_deep">Derin</string>
+    <string name="mode_deep_info">Kurduğun bütün uygulamalar ve tüm depolama. Daha uzun sürer.</string>
+    <string name="access_title">İsteğe bağlı izinler</string>
+    <string name="access_info">Vermediğin izin raporda \"kontrol edilemedi\" olarak görünür.</string>
+    <string name="files_title">Dosyalar</string>
+    <string name="usage_title">Kullanım geçmişi</string>
+    <string name="folder_title">Java modları</string>
+    <string name="folder_info">Yalnızca PojavLauncher gibi bir başlatıcı kullanıyorsan: açılan ekranda başlatıcıyı seç, mods klasörüne gir.</string>
+    <string name="granted">İzin verildi</string>
+    <string name="not_granted">İzin verilmedi</string>
+    <string name="grant">İzin ver</string>
+    <string name="pick">Klasör seç</string>
+    <string name="folder_none">Klasör seçilmedi</string>
+    <string name="folder_count">%1$d klasör seçildi</string>
+    <string name="consent_title">Neye bakılacak?</string>
+    <string name="consent_info">• Kurulu uygulamaların adı, kaynağı, imzası ve kodu\n• İzin verirsen: indirilen APK, mod ve paketler; son 30 günde kullanılan ve kaldırılan uygulamalar\n• Root, VPN, emülatör ve geliştirici ayarları\n\nMesajlara, fotoğraflara, hesaplara ve şifrelere bakılmaz. Hiçbir dosya değiştirilmez.\n\nBu uygulamanın internet izni yoktur. Rapor, sen paylaşmadıkça telefondan çıkmaz.</string>
+    <string name="consent">Okudum, taramaya izin veriyorum</string>
+    <string name="start">Taramayı başlat</string>
+    <string name="scanning">Taranıyor</string>
+    <string name="scan_note">Bitene kadar uygulamadan çıkma.</string>
+    <string name="cancel">İptal et</string>
+    <string name="cancelling">İptal ediliyor</string>
+    <string name="findings">Bulgular</string>
+    <string name="no_findings">Kesin veya şüpheli bulgu yok.</string>
+    <string name="findings_note">ŞÜPHELİ bulgu tek başına ban sebebi değildir; oyuncuya sorup doğrula.</string>
+    <string name="info_show">Bilgi amaçlı %1$d kaydı göster</string>
+    <string name="info_hide">Bilgi amaçlı %1$d kaydı gizle</string>
+    <string name="not_checked">Kontrol edilemeyenler</string>
+    <string name="checked">Kontrol edilenler</string>
+    <string name="share">Raporu paylaş</string>
+    <string name="save">Kaydet</string>
+    <string name="again">Yeni tarama</string>
+    <string name="again_question">Bu sonuç silinecek. Raporu paylaşmadıysan veya kaydetmediysen kaybolur.</string>
+    <string name="dismiss">Vazgeç</string>
+    <string name="saved">Rapor kaydedildi</string>
+    <string name="save_failed">Rapor kaydedilemedi</string>
+    <string name="no_app">Bu işlemi yapabilecek bir uygulama yok</string>
+
+    <color name="back">#09090D</color>
+    <color name="card">#16161F</color>
+    <color name="line">#272735</color>
+    <color name="text">#ECECF2</color>
+    <color name="muted">#A0A0B2</color>
+    <color name="accent">#D92B3E</color>
+    <color name="bad">#FF7A87</color>
+    <color name="warn">#FFC266</color>
+    <color name="good">#6FD69A</color>
+
+    <style name="App" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#FF3B4E</item>
+        <item name="android:windowBackground">@color/back</item>
+        <item name="android:statusBarColor">@color/back</item>
+        <item name="android:navigationBarColor">@color/back</item>
+        <item name="android:textColorPrimary">@color/text</item>
+    </style>
+    <style name="Card">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">12dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/card</item>
+        <item name="android:padding">16dp</item>
+    </style>
+    <style name="Text">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+    <style name="Text.Head"><item name="android:textSize">16sp</item><item name="android:textStyle">bold</item></style>
+    <style name="Text.Muted"><item name="android:textColor">@color/muted</item><item name="android:textSize">14sp</item></style>
+    <style name="Button" parent="android:Widget.Material.Button">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:background">@drawable/button_line</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    <style name="Button.Main"><item name="android:background">@drawable/button_main</item><item name="android:textColor">@color/on_main</item><item name="android:minHeight">52dp</item><item name="android:textSize">16sp</item></style>
+</resources>
